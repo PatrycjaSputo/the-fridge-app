@@ -1,7 +1,8 @@
-const User = require('../models/User');
-const bcrypt = require('bcrypt');
+import User from '../models/User.js';
+import bcrypt from 'bcrypt';
+import jwt from 'jsonwebtoken';
 
-exports.register = async (req, res) => {
+export const register = async (req, res) => {
   try {
     const { email, password } = req.body;
 
@@ -37,7 +38,7 @@ exports.register = async (req, res) => {
   }
 };
 
-exports.login = async (req, res) => {
+export const login = async (req, res) => {
   try {
     const { email, password } = req.body;
 
@@ -53,10 +54,10 @@ exports.login = async (req, res) => {
       return res.status(401).json({ message: 'Nieprawidłowy email lub hasło.' });
     }
 
-    // generate JWT tokend (1 day)
+    // generate JWT token (1 day)
     const token = jwt.sign(
       { userId: user._id }, // pack user ID
-      process.env.JWT_SECRET, // sign with private key
+      process.env.JWT_PRIVATE_KEY, // sign with private key
       { expiresIn: '1d' }
     );
 
