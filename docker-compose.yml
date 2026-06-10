@@ -1,0 +1,62 @@
+services:
+ # express
+  backend:
+    build: ./backend/
+    container_name: strony_backend
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=development
+      - PORT=${BACKEND_PORT}
+      - MONGO_URI=mongodb://${MONGO_USER}:${MONGO_PASSWORD}@mongodb:27017/${MONGO_DATABASE}
+    depends_on:
+      - mongodb
+    volumes:
+    - ./backend:/app
+    - /app/node_modules
+    working_dir: /app
+    networks:
+      - backend
+
+  # react
+  frontend:
+    build: ./frontend/
+    container_name: strony_frontend
+    ports:
+      - "5180:5173"
+    depends_on:
+      - backend
+    volumes:
+    - ./frontend:/app
+    - /app/node_modules
+    working_dir: /app
+    networks:
+      - backend
+      - frontend
+
+  mongodb:
+    image: mongo:7.0
+    container_name: strony_baza
+    ports:
+      - "27017:27017"
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: ${MONGO_ROOT_USER}
+      MONGO_INITDB_ROOT_PASSWORD: ${MONGO_ROOT_PASSWORD}
+      MONGO_INITDB_DATABASE: ${MONGO_DATABASE}
+    command: mongod --auth
+    volumes:
+      - ./mongodata:/data/db
+      - ./mongo-init.js:/docker-entrypoint-initdb.d/mongo-init.js:ro
+    networks:
+      - backend
+    healthcheck:
+      test: ["CMD", "mongosh", "--eval", "db.adminCommand('ping')"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+networks:
+  backend:
+    driver: bridge
+  frontend:
+    driver: bridge
