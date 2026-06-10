@@ -3,6 +3,7 @@ import mongoose from 'mongoose';
 import cors from 'cors';
 import authRoutes from './routes/authRoutes.js';
 import foodRoutes from './routes/foodRoutes.js'
+import listRoutes from './routes/listRoutes.js';
 
 const app = express();
 
@@ -18,6 +19,7 @@ mongoose.connect(process.env.MONGO_URI)
 // REST API
 app.use('/api/auth', authRoutes); // everything that starts with /api/auth goes to authRoutes
 app.use('/api/food', foodRoutes);
+app.use('/api/lists', listRoutes);
 
 app.get('/', (req, res) => {
   res.send('Siemano, API The Fridge działa!');
