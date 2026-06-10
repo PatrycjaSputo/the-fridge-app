@@ -5,6 +5,7 @@ import authRoutes from './routes/authRoutes.js';
 import foodRoutes from './routes/foodRoutes.js'
 import listRoutes from './routes/listRoutes.js';
 import historyRoutes from './routes/historyRoutes.js';
+import userRoutes from './routes/userRoutes.js';
 
 const app = express();
 
@@ -22,6 +23,7 @@ app.use('/api/auth', authRoutes); // everything that starts with /api/auth goes 
 app.use('/api/food', foodRoutes);
 app.use('/api/lists', listRoutes);
 app.use('/api/history', historyRoutes);
+app.use('/api/user', userRoutes);
 
 app.get('/', (req, res) => {
   res.send('Siemano, API The Fridge działa!');
