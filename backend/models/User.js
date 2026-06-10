@@ -4,13 +4,17 @@ const userSchema = new mongoose.Schema({
   email: {
     type: String,
     required: true,
-    unique: true, // Email must be unique
+    unique: true,
     lowercase: true,
   },
   password: {
     type: String,
     required: true,
+  },
+  unitSystem: {
+    type: String,
+    default: 'Metric'
   }
-}, { timestamps: true }); // Automatically adds date od account creation
+}, { timestamps: true });
 
 export default mongoose.model('User', userSchema);
