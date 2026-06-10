@@ -1,4 +1,4 @@
-const mongoose = require('mongoose');
+import mongoose from 'mongoose';
 
 const foodItemSchema = new mongoose.Schema({
   userId: {
@@ -12,4 +12,4 @@ const foodItemSchema = new mongoose.Schema({
   unit: { type: String, required: true } // for example "kg", "ml"
 }, { timestamps: true });
 
-module.exports = mongoose.model('FoodItem', foodItemSchema);
+export default mongoose.model('FoodItem', foodItemSchema);

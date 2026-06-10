@@ -1,12 +1,12 @@
-const express = require('express');
+import express from 'express';
+import { getFood, addFood, updateAmount } from '../controllers/foodController.js';
+import authMiddleware from '../middlewares/authMiddleware.js';
+
 const router = express.Router();
-const foodController = require('../controllers/foodController');
-const authMiddleware = require('../middlewares/authMiddleware');
+router.use(authMiddleware);
 
-// Secure route with middleware
-router.use(authMiddleware); 
+router.get('/', getFood);
+router.post('/', addFood);
+router.put('/:id', updateAmount);
 
-router.get('/', foodController.getFood);
-router.post('/', foodController.addFood);
-
-module.exports = router;
+export default router;

@@ -1,7 +1,7 @@
-const FoodItem = require('../models/FoodItem');
+import FoodItem from '../models/FoodItem.js';
 
 // gets food from logged user
-exports.getFood = async (req, res) => {
+export const getFood = async (req, res) => {
   try {
     const foods = await FoodItem.find({ userId: req.userId });
     res.status(200).json(foods);
@@ -11,7 +11,7 @@ exports.getFood = async (req, res) => {
 };
 
 // adds new food
-exports.addFood = async (req, res) => {
+export const addFood = async (req, res) => {
   try {
     const { name, category, amount, unit } = req.body;
 
@@ -27,5 +27,20 @@ exports.addFood = async (req, res) => {
     res.status(201).json(savedFood);
   } catch (error) {
     res.status(500).json({ message: 'Błąd dodawania jedzenia.' });
+  }
+};
+
+export const updateAmount = async (req, res) => {
+  try {
+    const { id } = req.params;
+    const { amount } = req.body;
+    const updated = await FoodItem.findOneAndUpdate(
+      { _id: id, userId: req.userId }, 
+      { amount }, 
+      { new: true }
+    );
+    res.status(200).json(updated);
+  } catch (error) {
+    res.status(500).json({ message: 'Błąd aktualizacji' });
   }
 };

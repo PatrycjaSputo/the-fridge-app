@@ -1,14 +1,13 @@
-
-const express = require('express');
-const mongoose = require('mongoose');
-const cors = require('cors'); // Dodajemy CORS
-const authRoutes = require('./routes/authRoutes'); // Importujemy ścieżki
-const foodRoutes = require('./routes/foodRoutes');
+import express from 'express';
+import mongoose from 'mongoose';
+import cors from 'cors';
+import authRoutes from './routes/authRoutes.js';
+import foodRoutes from './routes/foodRoutes.js'
 
 const app = express();
 
 // middlewares
-app.use(cors()); // Pozwala na strzały z Reacta
+app.use(cors());
 app.use(express.json());
 
 // connection with db

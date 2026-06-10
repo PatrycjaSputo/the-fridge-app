@@ -1,6 +1,6 @@
-const jwt = require('jsonwebtoken');
+import jwt from 'jsonwebtoken';
 
-module.exports = (req, res, next) => {
+const authMiddleware = (req, res, next) => {
   // get token from request
   const token = req.header('Authorization');
 
@@ -10,7 +10,7 @@ module.exports = (req, res, next) => {
 
   try {
     // cut Bearer from token
-    const decoded = jwt.verify(token.replace('Bearer ', ''), process.env.JWT_SECRET);
+    const decoded = jwt.verify(token.replace('Bearer ', ''), process.env.JWT_PRIVATE_KEY);
     
     // add user id to request
     req.userId = decoded.userId; 
@@ -19,3 +19,5 @@ module.exports = (req, res, next) => {
     res.status(401).json({ message: 'Nieprawidłowy token.' });
   }
 };
+
+export default authMiddleware;
